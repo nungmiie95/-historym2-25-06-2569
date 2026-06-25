@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ใบความรู้และเฉลยใบงานประวัติศาสตร์ ม.2</title>
+  <style>
+    :root {
+      --navy: #17375e;
+      --navy-soft: #25527f;
+      --blue-pale: #eef7ff;
+      --blue-line: #c9dced;
+      --gold: #b68a2c;
+      --gold-pale: #fff5dc;
+      --paper: #ffffff;
+      --ink: #1f2933;
+      --muted: #5c6b7a;
+      --green: #1f7a4d;
+      --red: #b4232a;
+      --gray: #f4f6f8;
+      --shadow: 0 10px 26px rgba(23, 55, 94, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f4f9ff 0%, #ffffff 46%, #f7fbff 100%);
+      font-family: "Sarabun", "Noto Sans Thai", "Tahoma", sans-serif;
+      font-size: 18px;
+      line-height: 1.72;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #204c78 58%, #2b638f 100%);
+      color: #ffffff;
+      padding: 32px 16px 24px;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      max-width: 900px;
+      color: #eaf4ff;
+      font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+      font-weight: 700;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .meta-label {
+      display: block;
+      color: #d8ebff;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .meta-value {
+      display: block;
+      margin-top: 2px;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .toc-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--blue-line);
+      box-shadow: 0 4px 16px rgba(23, 55, 94, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .toc {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .toc a {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 1px solid var(--blue-line);
+      border-radius: 999px;
+      background: var(--blue-pale);
+      color: var(--navy);
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    main {
+      padding: 28px 0 40px;
+    }
+
+    .part {
+      scroll-margin-top: 86px;
+      margin: 0 0 30px;
+      padding: 22px;
+      border: 1px solid var(--blue-line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .part-head {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--blue-line);
+    }
+
+    .part-number {
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-pale);
+      color: #6f4f10;
+      font-weight: 900;
+    }
+
+    .part h2 {
+      color: var(--navy);
+      font-size: clamp(1.5rem, 4.8vw, 2.1rem);
+    }
+
+    .instruction {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .section-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .info-box,
+    .answer-box,
+    .mini-card {
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .info-box {
+      border: 1px solid var(--blue-line);
+      background: #f8fbff;
+    }
+
+    .answer-box {
+      border: 1px solid #ead59a;
+      background: var(--gold-pale);
+    }
+
+    .mini-card {
+      border: 1px solid var(--blue-line);
+      background: #ffffff;
+    }
+
+    .box-title {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--navy);
+      font-size: 1.08rem;
+      font-weight: 900;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    ul,
+    ol {
+      margin: 0;
+      padding-left: 1.35rem;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--blue-line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--blue-line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .col-no {
+      width: 64px;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .answer-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .answer-mark.correct {
+      background: var(--green);
+    }
+
+    .answer-mark.wrong {
+      background: var(--red);
+    }
+
+    .role-card {
+      display: grid;
+      gap: 10px;
+      border: 1px solid var(--blue-line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .role-card h3 {
+      color: var(--navy);
+      font-size: 1.25rem;
+    }
+
+    .role-subtitle {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 14px;
+    }
+
+    .flow-card {
+      border: 2px solid var(--blue-line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .flow-card.center {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+      text-align: center;
+    }
+
+    .change-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .change-item {
+      display: grid;
+      grid-template-columns: minmax(120px, 0.8fr) minmax(160px, 1fr);
+      gap: 8px;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: var(--gray);
+    }
+
+    .footer {
+      padding: 22px 16px 32px;
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        font-size: 16px;
+      }
+
+      .site-header {
+        padding-top: 24px;
+      }
+
+      .meta-grid,
+      .section-grid,
+      .section-grid.three,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .part {
+        padding: 18px 14px;
+      }
+
+      .toc {
+        padding: 10px 0;
+      }
+
+      .toc a {
+        font-size: 0.92rem;
+      }
+
+      .change-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <span class="eyebrow">รายวิชา ประวัติศาสตร์</span>
+      <h1>ใบความรู้และเฉลยใบงานประวัติศาสตร์ ม.2</h1>
+      <p class="subtitle">หน่วยการเรียนรู้: พัฒนาการทางการเมืองและการปกครองของอาณาจักรอยุธยา</p>
+
+      <div class="meta-grid" aria-label="ข้อมูลบทเรียน">
+        <div class="meta-item">
+          <span class="meta-label">ระดับชั้น</span>
+          <span class="meta-value">มัธยมศึกษาปีที่ 2</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">ตัวชี้วัด</span>
+          <span class="meta-value">ส 4.3 ม.2/1 และ ส 4.3 ม.2/2</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">รูปแบบการใช้</span>
+          <span class="meta-value">อ่านเฉลยและเขียนคำตอบลงในใบงาน</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">หัวข้อหลัก</span>
+          <span class="meta-value">การเมืองและการปกครองสมัยอยุธยา</span>
+        </div>
+      </div>
+
+      <p class="notice">ให้นักเรียนศึกษาแต่ละ Part แล้วเขียนคำตอบลงในใบงานให้ครบถ้วน</p>
+    </div>
+  </header>
+
+  <nav class="toc-wrap" aria-label="สารบัญ">
+    <div class="container">
+      <div class="toc">
+        <a href="#part-1">Part 1 ถูก/ผิด</a>
+        <a href="#part-2">Part 2 อยุธยาตอนต้น</a>
+        <a href="#part-3">Part 3 จตุสดมภ์</a>
+        <a href="#part-4">Part 4 ปฏิรูปการปกครอง</a>
+        <a href="#part-5">Part 5 หัวเมือง</a>
+        <a href="#part-6">Part 6 อยุธยาตอนปลาย</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="part" id="part-1">
+      <div class="part-head">
+        <span class="part-number">Part 1</span>
+        <h2>แบบถูก/ผิด: พัฒนาการทางการเมืองและการปกครอง</h2>
+        <p class="instruction">คำชี้แจง: ให้นักเรียนทำเครื่องหมายถูกหน้าข้อความที่ถูกต้อง และทำเครื่องหมายผิดหน้าข้อความที่ไม่ถูกต้อง</p>
+      </div>
+
+      <div class="info-box">
+        <span class="box-title">สาระสำคัญ</span>
+        <p>ประเด็นในใบงานนี้เน้นการพิจารณาข้อความเกี่ยวกับราชวงศ์ แนวคิดทางการปกครอง และลักษณะอำนาจของอาณาจักรอยุธยา</p>
+      </div>
+
+      <div class="answer-box" style="margin-top: 14px;">
+        <span class="box-title">เฉลยสำหรับเขียนลงใบงาน</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-no">ข้อ</th>
+                <th>คำตอบ</th>
+                <th>ข้อความในใบงาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-no">1</td>
+                <td><span class="answer-mark wrong">✗</span></td>
+                <td>อาณาจักรอยุธยามีกษัตริย์ทั้งหมด 33 พระองค์ โดยไม่มีข้อยกเว้นในทุกตำรา</td>
+              </tr>
+              <tr>
+                <td class="col-no">2</td>
+                <td><span class="answer-mark correct">✓</span></td>
+                <td>การนับจำนวนกษัตริย์อาจแตกต่างกันได้ขึ้นอยู่กับการยอมรับหลักฐานทางประวัติศาสตร์</td>
+              </tr>
+              <tr>
+                <td class="col-no">3</td>
+                <td><span class="answer-mark wrong">✗</span></td>
+                <td>ราชวงศ์อู่ทองเป็นราชวงศ์ที่มีกษัตริย์มากที่สุดในอยุธยา</td>
+              </tr>
+              <tr>
+                <td class="col-no">4</td>
+                <td><span class="answer-mark correct">✓</span></td>
+                <td>ราชวงศ์สุพรรณภูมิมีบทบาทสำคัญในการขยายอำนาจและเสริมความมั่นคงของรัฐ</td>
+              </tr>
+              <tr>
+                <td class="col-no">5</td>
+                <td><span class="answer-mark wrong">✗</span></td>
+                <td>การขึ้นมามีอำนาจของราชวงศ์สุโขทัยสะท้อนการเปลี่ยนแปลงทางการเมืองหลังวิกฤต</td>
+              </tr>
+              <tr>
+                <td class="col-no">6</td>
+                <td><span class="answer-mark correct">✓</span></td>
+                <td>สมเด็จพระนเรศวรมหาราชอยู่ในราชวงศ์สุพรรณภูมิ</td>
+              </tr>
+              <tr>
+                <td class="col-no">7</td>
+                <td><span class="answer-mark wrong">✗</span></td>
+                <td>ราชวงศ์ปราสาททองเป็นช่วงที่อยุธยามีความสัมพันธ์กับต่างชาติลดลง</td>
+              </tr>
+              <tr>
+                <td class="col-no">8</td>
+                <td><span class="answer-mark correct">✓</span></td>
+                <td>ราชวงศ์บ้านพลูหลวงเป็นราชวงศ์สุดท้ายก่อนการเสียกรุงครั้งที่ 2</td>
+              </tr>
+              <tr>
+                <td class="col-no">9</td>
+                <td><span class="answer-mark wrong">✗</span></td>
+                <td>แนวคิดสมมติเทพทำให้กษัตริย์มีสถานะเป็นมนุษย์ธรรมดาที่ต้องปฏิบัติตามกฎหมาย</td>
+              </tr>
+              <tr>
+                <td class="col-no">10</td>
+                <td><span class="answer-mark correct">✓</span></td>
+                <td>แนวคิดธรรมราชาเน้นให้กษัตริย์ปกครองโดยยึดหลักคุณธรรมและศีลธรรม</td>
+              </tr>
+              <tr>
+                <td class="col-no">11</td>
+                <td><span class="answer-mark correct">✓</span></td>
+                <td>การใช้ราชาศัพท์และพระราชพิธีสะท้อนอิทธิพลของแนวคิดสมมติเทพ</td>
+              </tr>
+              <tr>
+                <td class="col-no">12</td>
+                <td><span class="answer-mark correct">✓</span></td>
+                <td>การปกครองของอยุธยาเป็นระบบกระจายอำนาจไปยังท้องถิ่นเป็นหลัก</td>
+              </tr>
+              <tr>
+                <td class="col-no">13</td>
+                <td><span class="answer-mark wrong">✗</span></td>
+                <td>แนวคิดสมมติเทพและธรรมราชามีบทบาทขัดแย้งกันโดยสิ้นเชิง</td>
+              </tr>
+              <tr>
+                <td class="col-no">14</td>
+                <td><span class="answer-mark correct">✓</span></td>
+                <td>การผสมผสานแนวคิดสมมติเทพและธรรมราชาช่วยเสริมความชอบธรรมในการปกครอง</td>
+              </tr>
+              <tr>
+                <td class="col-no">15</td>
+                <td><span class="answer-mark wrong">✗</span></td>
+                <td>การเปลี่ยนราชวงศ์ในอยุธยาส่วนใหญ่เกิดจากการสืบราชสมบัติที่ราบรื่นตามสายเลือด</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="part-2">
+      <div class="part-head">
+        <span class="part-number">Part 2</span>
+        <h2>จตุสดมภ์สมัยอยุธยาตอนต้น</h2>
+        <p class="instruction">คำชี้แจง: ให้นักเรียนเติมหน้าที่ของกรมทั้ง 4 และชื่อเสนาบดีให้ถูกต้อง</p>
+      </div>
+
+      <div class="info-box">
+        <span class="box-title">สาระสำคัญ</span>
+        <p>สมัยอยุธยาตอนต้นใช้การปกครองแบบจตุสดมภ์ แบ่งงานราชการเป็นกรมเวียง กรมวัง กรมคลัง และกรมนา</p>
+      </div>
+
+      <div class="section-grid" style="margin-top: 14px;">
+        <article class="role-card">
+          <h3>กรมเวียง</h3>
+          <p>ดูแลทุกข์สุขของราษฎร ปราบปรามโจรผู้ร้าย</p>
+          <p class="role-subtitle">มีเสนาบดี คือ ขุนเวียง หรือขุนเมือง</p>
+        </article>
+        <article class="role-card">
+          <h3>กรมวัง</h3>
+          <p>ดูแลการพิจารณาคดีความต่าง ๆ และจัดระเบียบเกี่ยวกับราชสำนัก</p>
+          <p class="role-subtitle">มีเสนาบดี คือ ขุนวัง</p>
+        </article>
+        <article class="role-card">
+          <h3>กรมคลัง</h3>
+          <p>ดูแลการหารายได้และรักษาผลประโยชน์ของแผ่นดิน</p>
+          <p class="role-subtitle">มีเสนาบดี คือ ขุนคลัง</p>
+        </article>
+        <article class="role-card">
+          <h3>กรมนา</h3>
+          <p>ดูแลการทำสวนไร่นา เก็บภาษีค่านา</p>
+          <p class="role-subtitle">มีเสนาบดี คือ ขุนนา</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="part" id="part-3">
+      <div class="part-head">
+        <span class="part-number">Part 3</span>
+        <h2>การปกครองแบบจตุสดมภ์</h2>
+        <p class="instruction">คำชี้แจง: ให้นักเรียนเขียนความรับผิดชอบของกรมทั้ง 4 ในการบริหารราชการแผ่นดิน</p>
+      </div>
+
+      <div class="answer-box">
+        <span class="box-title">เฉลยสำหรับเขียนลงใบงาน</span>
+        <div class="section-grid">
+          <article class="mini-card">
+            <h3>กรมเวียง</h3>
+            <p><strong>มีพระยายมราชเป็นเสนาบดี</strong></p>
+            <ul>
+              <li>ปราบปรามโจรผู้ร้าย</li>
+              <li>รักษาความสงบภายใน</li>
+              <li>ดับเพลิงในพระนคร</li>
+              <li>ตัดสินคดีความร้ายแรง</li>
+            </ul>
+          </article>
+
+          <article class="mini-card">
+            <h3>กรมวัง</h3>
+            <p><strong>มีพระยาธรรมาศรีสุริยวงศ์อัครมหาอุดมบรมวงษาธิบดี หรือพระยาธรรมาธิบดีเป็นเสนาบดี</strong></p>
+            <ul>
+              <li>ดูแลงานในพระราชสำนัก</li>
+              <li>ดูแลงานธุรการ</li>
+              <li>ตัดสินคดีความ</li>
+              <li>แต่งตั้งยกกระบัตรไปดูแลหัวเมืองต่าง ๆ</li>
+            </ul>
+          </article>
+
+          <article class="mini-card">
+            <h3>กรมคลัง</h3>
+            <p><strong>มีพระยาศรีธรรมราชเดชาชาติอำมาตยานุชาตพิพัฒน์รัตนราชโกษาธิบดี หรือเรียกสั้นว่า พระยาโกษาธิบดี เป็นเสนาบดี</strong></p>
+            <ul>
+              <li>ดูแลพระราชทรัพย์</li>
+              <li>ดูแลการค้ากับต่างประเทศ</li>
+              <li>ดูแลบัญชี วัสดุ และอาวุธของราชการ</li>
+              <li>ดูแลพระคลังหลวง</li>
+              <li>รับรองทูตต่างประเทศ</li>
+              <li>ตัดสินคดีความของคนต่างชาติ</li>
+            </ul>
+          </article>
+
+          <article class="mini-card">
+            <h3>กรมนา</h3>
+            <p><strong>มีพระยาพลเทพราชเสนาบดีเป็นเสนาบดี</strong></p>
+            <ul>
+              <li>ตรวจตราและส่งเสริมการทำนา</li>
+              <li>เก็บข้าวไว้เป็นเสบียงยามสงคราม</li>
+              <li>ตัดสินคดีความเกี่ยวกับที่นา</li>
+              <li>ออกกรรมสิทธิ์ที่นาแก่ราษฎร</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="part-4">
+      <div class="part-head">
+        <span class="part-number">Part 4</span>
+        <h2>การปฏิรูปการปกครองสมัยสมเด็จพระบรมไตรโลกนาถ</h2>
+        <p class="instruction">คำชี้แจง: ให้นักเรียนเติมข้อความเกี่ยวกับการเปลี่ยนแปลงหน้าที่ราชการในสมัยอยุธยาตอนกลาง</p>
+      </div>
+
+      <div class="info-box">
+        <span class="box-title">สาระสำคัญ</span>
+        <p>การปฏิรูปการปกครองสมัยสมเด็จพระบรมไตรโลกนาถทำให้ระบบราชการมีการแบ่งหน้าที่ชัดเจนขึ้น โดยมีพระมหากษัตริย์เป็นศูนย์กลางอำนาจ</p>
+      </div>
+
+      <div class="flow">
+        <article class="flow-card">
+          <h3>สมุหพระกลาโหม</h3>
+          <p><strong>มีราชทินนามว่า “เจ้าพระยามหาเสนาบดี”</strong></p>
+          <p>ทำหน้าที่บังคับบัญชาและตรวจราชการฝ่ายทหารทั่วราชอาณาจักร</p>
+        </article>
+
+        <article class="flow-card center">
+          <h3>พระมหากษัตริย์</h3>
+          <p>เป็นศูนย์กลางการปกครองและการบริหารราชการแผ่นดิน</p>
+        </article>
+
+        <article class="flow-card">
+          <h3>สมุหนายก</h3>
+          <p>ดูแลการเปลี่ยนแปลงกรมในระบบจตุสดมภ์</p>
+          <div class="change-list">
+            <div class="change-item">
+              <strong>กรมเวียง (เมือง)</strong>
+              <span>เปลี่ยนเป็น กรมนครบาล</span>
+            </div>
+            <div class="change-item">
+              <strong>กรมวัง</strong>
+              <span>เปลี่ยนเป็น กรมธรรมาธิกรณ์</span>
+            </div>
+            <div class="change-item">
+              <strong>กรมคลัง</strong>
+              <span>เปลี่ยนเป็น กรมโกษาธิบดี</span>
+            </div>
+            <div class="change-item">
+              <strong>กรมนา</strong>
+              <span>เปลี่ยนเป็น กรมเกษตราธิการ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="part" id="part-5">
+      <div class="part-head">
+        <span class="part-number">Part 5</span>
+        <h2>การบริหารราชการส่วนหัวเมือง</h2>
+        <p class="instruction">คำชี้แจง: ให้นักเรียนอธิบายแผนผังการบริหารราชการแผ่นดินส่วนหัวเมืองในสมัยสมเด็จพระบรมไตรโลกนาถ</p>
+      </div>
+
+      <div class="section-grid three">
+        <article class="role-card">
+          <h3>หัวเมืองชั้นใน</h3>
+          <ul>
+            <li>ยกเลิกเมืองลูกหลวงหรือเมืองหน้าด่านทั้ง 4 ทิศ</li>
+            <li>ขยายขอบเขตการปกครองราชธานีให้กว้างขวางขึ้น</li>
+            <li>ให้เมืองเหล่านี้รวมเข้าเป็นเมืองที่อยู่ภายในราชธานี</li>
+            <li>เป็นเมืองชั้นจัตวา มีผู้รั้งเมืองกับกรมการเมืองเป็นพนักงานปกครอง</li>
+            <li>ขึ้นตรงต่อเสนาบดีต่าง ๆ ที่ราชธานี</li>
+            <li>ตัวอย่างเมือง ได้แก่ ราชบุรี เพชรบุรี ปราณบุรี สมุทรสงคราม และนครชัยศรี</li>
+          </ul>
+        </article>
+
+        <article class="role-card">
+          <h3>หัวเมืองชั้นนอก</h3>
+          <ul>
+            <li>จัดเป็นเมืองชั้นเอก ชั้นโท และชั้นตรี ตามขนาดและความสำคัญของเมือง</li>
+            <li>มีเมืองขึ้นอยู่ในการปกครองเช่นเดียวกับราชธานี</li>
+            <li>พระมหากษัตริย์ทรงแต่งตั้งขุนนางชั้นสูงไปเป็นผู้สำเร็จราชการเมือง</li>
+            <li>ตัวอย่างเมือง ได้แก่ พิษณุโลก ชุมพร นครศรีธรรมราช และจันทบุรี</li>
+            <li>ในเขตเมืองหนึ่ง ๆ แบ่งการปกครองออกเป็น บ้าน ตำบล แขวง และเมือง</li>
+          </ul>
+        </article>
+
+        <article class="role-card">
+          <h3>หัวเมืองประเทศราช</h3>
+          <ul>
+            <li>การปกครองยังคงเป็นแบบเดียวกับอยุธยาตอนต้น</li>
+            <li>มีเจ้าเมืองของตนเองปกครอง</li>
+            <li>ต้องส่งต้นไม้เงิน ต้นไม้ทอง และเครื่องราชบรรณาการมาถวายแด่พระมหากษัตริย์ที่กรุงศรีอยุธยาตามกำหนดเวลา</li>
+            <li>ต้องเกณฑ์ผู้คนและสิ่งของไปช่วยราชการที่ราชธานี</li>
+            <li>ตัวอย่างเมือง ได้แก่ ทวาย ตะนาวศรี เชียงกราน เขมร และมะละกา</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="part" id="part-6">
+      <div class="part-head">
+        <span class="part-number">Part 6</span>
+        <h2>สมัยอยุธยาตอนปลาย: การปกครองสมัยสมเด็จพระเพทราชา</h2>
+        <p class="instruction">คำชี้แจง: ให้นักเรียนจัดแผนผัง 3 ส่วน ได้แก่ พระมหากษัตริย์ สมุหพระกลาโหม และสมุหนายก</p>
+      </div>
+
+      <div class="flow">
+        <article class="flow-card">
+          <h3>สมุหพระกลาโหม</h3>
+          <ul>
+            <li>รับผิดชอบหัวเมืองฝ่ายใต้</li>
+            <li>ดูแลทั้งทหารและพลเรือน</li>
+            <li>ดูแลกรมสังกัดฝ่ายทหารในราชธานี</li>
+          </ul>
+        </article>
+
+        <article class="flow-card center">
+          <h3>พระมหากษัตริย์</h3>
+          <p>เป็นศูนย์กลางอำนาจสูงสุดในการปกครอง</p>
+        </article>
+
+        <article class="flow-card">
+          <h3>สมุหนายก</h3>
+          <ul>
+            <li>รับผิดชอบหัวเมืองฝ่ายเหนือ</li>
+            <li>ดูแลทั้งทหารและพลเรือน</li>
+            <li>ควบคุมดูแลจตุสดมภ์</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>สื่อประกอบการเรียนรู้ รายวิชาประวัติศาสตร์ ชั้นมัธยมศึกษาปีที่ 2<br>ใช้สำหรับศึกษาและเขียนคำตอบลงในใบงาน</p>
+  </footer>
+</body>
+</html>
